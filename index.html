@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mihir Madkaikar | Photography</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <!-- Custom CSS for theme and animations -->
+    <style>
+        body {
+            background-color: #F5F0E8; /* Old money cream/beige */
+            color: #333D29; /* Muted olive/charcoal text */
+            font-family: 'Inter', sans-serif;
+        }
+
+        h1, h2, h3, .font-serif {
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        /* Hide scrollbar for a cleaner look */
+        body::-webkit-scrollbar {
+            display: none;
+        }
+
+        body {
+            -ms-overflow-style: none;  /* IE and Edge */
+            scrollbar-width: none;  /* Firefox */
+        }
+        
+        /* The container for each scrolling image scene */
+        .scroll-scene {
+            height: 100vh;
+            width: 100%;
+            overflow: hidden; /* This is crucial for the panning effect */
+        }
+
+        /* The image that will pan across the screen */
+        .panning-image {
+            width: 150%; /* Make image wider than the container to allow for panning */
+            height: 100%;
+            object-fit: cover;
+            object-position: center center; /* MODIFIED: Start with the image centered */
+            position: absolute;
+            top: 0;
+            left: 0;
+            will-change: transform; /* Performance optimization */
+        }
+
+        /* Ensure text overlays have a higher z-index */
+        .text-overlay {
+            z-index: 10;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- HERO SECTION -->
+    <section class="h-screen w-full flex flex-col items-center justify-center text-center relative">
+        <div class="z-10 p-8">
+            <h1 class="text-6xl md:text-8xl font-bold tracking-tighter leading-tight">MIHIR MADKAIKAR</h1>
+            <p class="text-xl md:text-2xl mt-4 font-light text-[#656D4A] max-w-2xl mx-auto">A journey through light, shadow, and emotion captured one frame at a time.</p>
+        </div>
+        <div class="absolute bottom-10 animate-bounce">
+            <svg class="w-6 h-6 text-[#656D4A]" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" stroke="currentColor">
+                <path d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+            </svg>
+        </div>
+    </section>
+
+    <!-- MAIN ANIMATION CONTAINER -->
+    <div id="animation-wrapper">
+
+        <!-- SCENE 1: Evening -->
+        <section class="scroll-scene relative">
+            <div class="absolute inset-0 flex items-center justify-start text-overlay p-8 md:p-20">
+                <div class="max-w-md text-white mix-blend-difference">
+                    <h2 class="text-4xl md:text-6xl font-semibold scene-text-1">Twilight Silhouette</h2>
+                    <p class="mt-4 text-lg scene-text-1">As the day's last light paints the sky, the world turns to shadow in a serene and powerful display.</p>
+                </div>
+            </div>
+            <img src="Evening.JPG"
+                 alt="A person's silhouette stands against a dramatic orange and purple sunset sky." 
+                 class="panning-image"
+                 onerror="this.onerror=null;this.src='https://placehold.co/3000x2000/F5F0E8/333D29?text=Evening+Scene';">
+        </section>
+
+        <!-- SCENE 2: Light Art -->
+        <section class="scroll-scene relative">
+            <div class="absolute inset-0 flex items-center justify-end text-right text-overlay p-8 md:p-20">
+                <div class="max-w-md text-white mix-blend-difference">
+                    <h2 class="text-4xl md:text-6xl font-semibold scene-text-2">Neon Rider</h2>
+                    <p class="mt-4 text-lg scene-text-2">A dive into a cyberpunk future, where vibrant, glowing lines and deep shadows blend technology with art.</p>
+                </div>
+            </div>
+            <img src="Lightart.JPG"
+                 alt="A person wearing a futuristic helmet with glowing green lines, surrounded by neon lights."
+                 class="panning-image"
+                 onerror="this.onerror=null;this.src='https://placehold.co/3000x2000/F5F0E8/333D29?text=Light+Art+Scene';">
+        </section>
+
+        <!-- SCENE 3: Helicopter -->
+        <section class="scroll-scene relative">
+            <div class="absolute inset-0 flex items-center justify-center text-center text-overlay p-8">
+                 <div class="max-w-lg text-white mix-blend-difference">
+                    <h2 class="text-4xl md:text-6xl font-semibold scene-text-3">Dust and Rotors</h2>
+                    <p class="mt-4 text-lg scene-text-3">A dramatic and powerful moment frozen in time as a sharp silhouette cuts through a chaotic sky.</p>
+                </div>
+            </div>
+            <img src="Helicoptor.JPG" 
+                 alt="A helicopter in silhouette, flying through a thick, hazy sky of orange dust or smoke."
+                 class="panning-image"
+                 onerror="this.onerror=null;this.src='https://placehold.co/3000x2000/F5F0E8/333D29?text=Helicopter+Scene';">
+        </section>
+
+    </div>
+
+    <!-- ABOUT ME SECTION -->
+    <section class="bg-[#DAD7CD] py-20 px-4 md:px-8">
+        <div class="max-w-4xl mx-auto text-center text-[#344E41]">
+            <h2 class="text-5xl font-semibold mb-6">About The Photographer</h2>
+            <p class="text-lg leading-relaxed">Based in Kudal, Maharashtra, I'm a photographer driven by a passion for capturing the world's diverse tapestry. From the dramatic energy of a naval helicopter to the serene stillness of a butterfly's wing, I believe every moment holds a story. My work is a journey through light, shadow, and emotion, seeking to find the extraordinary in the everyday. Whether it's the vibrant pulse of a festival or the quiet majesty of a historic monument, I aim to freeze these fleeting moments into timeless art.</p>
+        </div>
+    </section>
+
+    <!-- PORTFOLIO GRID -->
+    <section class="py-20 px-4 md:px-8">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-5xl font-semibold text-center mb-12">Portfolio</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-8">
+                <!-- Butterfly -->
+                <div class="group relative overflow-hidden rounded-lg">
+                    <img src="Butterfly.JPG" alt="A detailed macro shot of an orange and black butterfly." class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500 ease-in-out" onerror="this.onerror=null;this.src='https://placehold.co/600x800/A3B18A/F5F0E8?text=Butterfly';">
+                    <div class="absolute inset-0 bg-black bg-opacity-40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                        <h3 class="text-white text-2xl font-semibold">Golden Wings</h3>
+                    </div>
+                </div>
+                <!-- Camera -->
+                <div class="group relative overflow-hidden rounded-lg">
+                    <img src="Camera.JPG" alt="A first-person view looking down a large camera lens towards a colorful sunset." class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500 ease-in-out" onerror="this.onerror=null;this.src='https://placehold.co/600x800/A3B18A/F5F0E8?text=Camera';">
+                    <div class="absolute inset-0 bg-black bg-opacity-40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                        <h3 class="text-white text-2xl font-semibold">Through the Lens</h3>
+                    </div>
+                </div>
+                <!-- Ganapati -->
+                <div class="group relative overflow-hidden rounded-lg">
+                    <img src="Ganapati.JPG" alt="A beautifully decorated idol of Lord Ganesha adorned with flowers and lights." class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500 ease-in-out" onerror="this.onerror=null;this.src='https://placehold.co/600x800/A3B18A/F5F0E8?text=Ganapati';">
+                    <div class="absolute inset-0 bg-black bg-opacity-40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                        <h3 class="text-white text-2xl font-semibold">Festival of Faith</h3>
+                    </div>
+                </div>
+                <!-- House -->
+                <div class="group relative overflow-hidden rounded-lg">
+                    <img src="House.JPG" alt="An old stone structure on a cliff overlooking a churning sea under a stormy sky." class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500 ease-in-out" onerror="this.onerror=null;this.src='https://placehold.co/600x800/A3B18A/F5F0E8?text=House';">
+                    <div class="absolute inset-0 bg-black bg-opacity-40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                        <h3 class="text-white text-2xl font-semibold">The Coastal Watch</h3>
+                    </div>
+                </div>
+                 <!-- Killa -->
+                 <div class="group relative overflow-hidden rounded-lg">
+                    <img src="Killa.JPG" alt="A detailed miniature model of an ancient fort with small figures." class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500 ease-in-out" onerror="this.onerror=null;this.src='https://placehold.co/600x800/A3B18A/F5F0E8?text=Killa';">
+                    <div class="absolute inset-0 bg-black bg-opacity-40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                        <h3 class="text-white text-2xl font-semibold">Echoes of the Fort</h3>
+                    </div>
+                </div>
+                 <!-- Maharaj -->
+                 <div class="group relative overflow-hidden rounded-lg">
+                    <img src="Maharaj.JPG" alt="A large, majestic statue of Chhatrapati Shivaji Maharaj surrounded by lush greenery." class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500 ease-in-out" onerror="this.onerror=null;this.src='https://placehold.co/600x800/A3B18A/F5F0E8?text=Maharaj';">
+                    <div class="absolute inset-0 bg-black bg-opacity-40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                        <h3 class="text-white text-2xl font-semibold">The King's Legacy</h3>
+                    </div>
+                </div>
+                <!-- Moon -->
+                <div class="group relative overflow-hidden rounded-lg">
+                    <img src="Moon.JPG" alt="A clear, high-detail photograph of the full moon, showing its craters." class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500 ease-in-out" onerror="this.onerror=null;this.src='https://placehold.co/600x800/A3B18A/F5F0E8?text=Moon';">
+                    <div class="absolute inset-0 bg-black bg-opacity-40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                        <h3 class="text-white text-2xl font-semibold">Lunar Portrait</h3>
+                    </div>
+                </div>
+                <!-- Ship -->
+                <div class="group relative overflow-hidden rounded-lg">
+                    <img src="Ship.JPG" alt="A naval ship on the ocean at sunset, with a helicopter flying nearby." class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500 ease-in-out" onerror="this.onerror=null;this.src='https://placehold.co/600x800/A3B18A/F5F0E8?text=Ship';">
+                    <div class="absolute inset-0 bg-black bg-opacity-40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                        <h3 class="text-white text-2xl font-semibold">Naval Convoy at Dusk</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-[#DAD7CD] py-12 px-4 md:px-8">
+        <div class="max-w-7xl mx-auto text-center text-[#344E41]">
+            <h2 class="text-4xl font-semibold mb-4">Get In Touch</h2>
+            <p class="max-w-2xl mx-auto mb-6">Have a project in mind or want to collaborate? I'd love to hear from you. Let's create something beautiful together.</p>
+            <a href="mailto:mihir.madkaikar@gmail.com" class="inline-block bg-[#344E41] text-[#F5F0E8] font-bold py-3 px-8 rounded-lg hover:bg-[#588157] transition-colors duration-300">mihir.madkaikar@gmail.com</a>
+            <div class="mt-8 text-sm">
+                <p>&copy; <span id="year"></span> Mihir Madkaikar Photography. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- GSAP & ScrollTrigger Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <!-- UPDATED JAVASCRIPT LOGIC -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set current year in footer
+            document.getElementById('year').textContent = new Date().getFullYear();
+
+            // Register GSAP plugins
+            gsap.registerPlugin(ScrollTrigger);
+            
+            // --- NEW SCROLL-BASED ANIMATION LOGIC ---
+            const scenes = gsap.utils.toArray('.scroll-scene');
+            
+            scenes.forEach((scene, index) => {
+                const image = scene.querySelector('.panning-image');
+                const textElements = scene.querySelectorAll('.text-overlay > div > *');
+
+                // Create a dedicated timeline for THIS scene
+                let tl = gsap.timeline({
+                    scrollTrigger: {
+                        trigger: scene,
+                        start: "top top",
+                        end: "+=200%", 
+                        pin: true,
+                        scrub: 1.5
+                    }
+                });
+
+                // The animation sequence for the scene
+                tl
+                    .to({}, { duration: 1 }) 
+                    .to(image, { 
+                        xPercent: -16.67,
+                        ease: "none",
+                        duration: 2 
+                    }, 1)
+                    .from(textElements, {
+                        autoAlpha: 0,
+                        y: 30,
+                        duration: 1.5,
+                        stagger: 0.1
+                    }, 1.2);
+            });
+        });
+    </script>
+</body>
+</html>
+
